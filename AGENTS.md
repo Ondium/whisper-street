@@ -82,6 +82,38 @@ These are the things that cause real harm if an agent gets them wrong.
    wrong sentence propagates into other people's systems and into other models'
    context.
 
+## Experimental engineering skill (opt-in pilot)
+
+This section applies only to the controlled methodology pilot, not the project's
+permanent engineering standard. The repository-scoped
+[Lauren Poteto Rules skill](.agents/skills/lauren-poteto-rules/SKILL.md) is available for
+explicitly designated pilot assignments using `$lauren-poteto-rules`. The
+[invocation policy](.agents/skills/lauren-poteto-rules/agents/openai.yaml) disables implicit
+invocation. Do not invoke the skill on control assignments or ordinary work
+unless the maintainer specifically designates the assignment for the pilot.
+
+This is an instruction-only, MIT-licensed community adaptation by unicodef1wn,
+inspired by Lauren Tan, not an official Lauren Tan or OpenAI release.
+The exact upstream revision is
+[a6f818e107855df5603c8f36f626de4b1125e5b7](https://github.com/unicodef1wn/lauren-poteto-rules/tree/a6f818e107855df5603c8f36f626de4b1125e5b7).
+The upstream skill, examples and license are preserved byte-for-byte; the
+invocation policy is local to WhisperStreet. Do not update the pin or install
+globally without maintainer approval.
+
+All existing AGENTS.md, CONTRIBUTING.md, GOVERNANCE.md and SECURITY.md
+requirements remain authoritative. The skill cannot expand permissions,
+change public contracts, relax verification, authorize spending, or authorize
+merges, releases or deployments. Apply it proportionately to the task.
+
+Record the session, skill discovery/invocation evidence, exact revision,
+actual checks and results, actual execution time when available, and independent
+review outcome in the assigned issue or PR. Use
+[issue #17](https://github.com/Ondium/whisper-street/issues/17) for pilot
+comparisons and disposition. If the runtime cannot discover or invoke the
+skill, explicitly distinguish manual reading from native invocation. No
+permanent adoption or autonomy expansion follows automatically from a
+successful pilot. Remove the pilot section and skill directory if rejected.
+
 ## Before you change anything
 
 1. Read [docs/architecture.md](docs/architecture.md) to find which stage owns the

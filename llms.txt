@@ -20,6 +20,8 @@ behaviour.
 
 ## For agents and automated tools
 
+- Experimental pilot only (on the pilot branch): `.agents/skills/lauren-poteto-rules/SKILL.md`. Explicit invocation; see the local AGENTS.md pilot section and issue #17.
+
 - [AGENTS.md](https://github.com/Ondium/whisper-street/blob/main/AGENTS.md): Canonical instructions for AI agents working in this repository: rules, verification standards, documentation conventions, PR expectations.
 - [CLAUDE.md](https://github.com/Ondium/whisper-street/blob/main/CLAUDE.md): Pointer to AGENTS.md.
 - [MCP server](https://github.com/Ondium/whisper-street/blob/main/docs/mcp/README.md): Tool surface exposing the pipeline to LLMs and agents — tool names, arguments, return shapes, and long-running job handling. (design)

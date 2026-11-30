@@ -113,7 +113,7 @@ function summarizeSyncResult(result: Transcript): Record<string, unknown> {
 export function createHandler(client: WhisperStreetClient) {
   return async (args: TranscribeInput): Promise<CallToolResult> => {
     try {
-      const body = { source: args.source, config: args.config };
+      const body = { source_url: args.source, config: args.config };
       const summary = args.async
         ? summarizeJobStatus(await client.createJob({ ...body, webhook_url: args.webhook_url }))
         : summarizeSyncResult(await client.transcribeSync(body));

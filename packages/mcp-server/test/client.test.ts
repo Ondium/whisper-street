@@ -95,18 +95,20 @@ describe('WhisperStreetClient URL building', () => {
     const calls = installFetchStub(() => jsonResponse(200, { job_id: 'j1', state: 'queued' }));
     const client = new WhisperStreetClient({ apiUrl: 'http://example.test' });
 
-    await client.createJob({ source: 'https://example.test/a.wav' });
+    await client.createJob({ source_url: 'https://example.test/a.wav' });
 
     assert.equal(calls[0]?.url, 'http://example.test/v1/jobs');
     assert.equal(calls[0]?.init?.method, 'POST');
-    assert.equal(JSON.parse(calls[0]!.init!.body as string).source, 'https://example.test/a.wav');
+    assert.deepEqual(JSON.parse(calls[0]!.init!.body as string), {
+      source_url: 'https://example.test/a.wav',
+    });
   });
 
   test('transcribeSync POSTs to /v1/transcribe', async () => {
     const calls = installFetchStub(() => jsonResponse(200, { job_id: 'j1', segments: [], config: {} }));
     const client = new WhisperStreetClient({ apiUrl: 'http://example.test' });
 
-    await client.transcribeSync({ source: 'https://example.test/a.wav' });
+    await client.transcribeSync({ source_url: 'https://example.test/a.wav' });
 
     assert.equal(calls[0]?.url, 'http://example.test/v1/transcribe');
     assert.equal(calls[0]?.init?.method, 'POST');
@@ -169,7 +171,7 @@ describe('WhisperStreetClient error mapping', () => {
     const client = new WhisperStreetClient({ apiUrl: 'http://example.test' });
 
     await assert.rejects(
-      () => client.transcribeSync({ source: 'https://example.test/a.wav' }),
+      () => client.transcribeSync({ source_url: 'https://example.test/a.wav' }),
       (err: unknown) => {
         assert.ok(err instanceof ApiError);
         assert.equal(err.code, 'AUDIO_TOO_LONG');
@@ -193,5 +195,35 @@ describe('WhisperStreetClient error mapping', () => {
         return true;
       },
     );
+  });
+});
+
+
+describe('WhisperStreetClient request contract mapping', () => {
+  test('flattens MCP config to the Python API wire fields', async () => {
+    const calls = installFetchStub(() => jsonResponse(202, { job_id: 'j1', state: 'queued' }));
+    const client = new WhisperStreetClient({ apiUrl: 'http://example.test' });
+
+    await client.createJob({
+      source_url: 'https://example.test/a.wav',
+      config: {
+        model: 'base',
+        isolation_profile: 'speech',
+        diarization: true,
+        timestamp_granularity: 'word',
+        language: 'en',
+        output_formats: ['json', 'srt'],
+      },
+    });
+
+    assert.deepEqual(JSON.parse(calls[0]!.init!.body as string), {
+      source_url: 'https://example.test/a.wav',
+      model: 'base',
+      isolation_profile: 'speech',
+      diarization_enabled: true,
+      timestamp_granularity: 'word',
+      language: 'en',
+      output_formats: ['json', 'srt'],
+    });
   });
 });

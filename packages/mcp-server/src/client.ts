@@ -17,8 +17,8 @@ import type {
 } from './types.js';
 
 export interface CreateJobBody {
-  /** Audio source: a URL, subject to the deployment's URL-fetch policy. */
-  source: string;
+  /** Source URL. The API names this field source_url on the wire. */
+  source_url: string;
   config?: Partial<PipelineConfig>;
   webhook_url?: string;
 }
@@ -105,7 +105,7 @@ export class WhisperStreetClient {
     const response = await fetch(`${this.baseUrl}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? JSON.stringify(toApiBody(body)) : undefined,
     });
     if (!response.ok) {
       throw await this.toApiError(response);
@@ -156,4 +156,21 @@ function path(response: Response): string {
   } catch {
     return response.url;
   }
+}
+
+
+function toApiBody(body: unknown): unknown {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) return body;
+  const value = body as Record<string, unknown>;
+  const config = value.config;
+  if (config === undefined) return value;
+  if (config === null || typeof config !== 'object' || Array.isArray(config)) return value;
+
+  const { config: _config, ...submission } = value;
+  const { diarization, ...pipelineConfig } = config as Record<string, unknown>;
+  return {
+    ...submission,
+    ...pipelineConfig,
+    ...(diarization !== undefined ? { diarization_enabled: diarization } : {}),
+  };
 }

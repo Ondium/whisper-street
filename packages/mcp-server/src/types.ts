@@ -99,7 +99,11 @@ export interface Capabilities {
   output_formats: string[];
   isolation_profiles?: string[];
   url_fetch_enabled: boolean;
-  limits: CapabilityLimits;
+  max_file_size_bytes: number;
+  max_audio_duration_seconds: number;
+  max_concurrent_jobs_per_caller: number;
+  request_rate_limit_per_minute: number;
+  result_retention_seconds: number;
 }
 
 /** Liveness/readiness body for GET /v1/health. */

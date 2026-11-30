@@ -45,7 +45,7 @@ class Pipeline:
     emitter: Emitter
 
     def run(self, source: str | bytes, config: PipelineConfig) -> Transcript:
-        """Run all four processing stages in order and assemble the result.
+        """Run the processing stages in order and assemble the result.
 
         Args:
             source: A file path or URL, or raw audio bytes — passed
@@ -64,9 +64,10 @@ class Pipeline:
         """
 
         audio, source_metadata = self.ingester.ingest(source)
-        isolation_result = self.isolator.isolate(audio, config)
-        spans = self.segmenter.segment(isolation_result.audio, config)
-        segments = self.transcriber.transcribe(isolation_result.audio, spans, config)
+        if config.isolation_enabled:
+            audio = self.isolator.isolate(audio, config).audio
+        spans = self.segmenter.segment(audio, config)
+        segments = self.transcriber.transcribe(audio, spans, config)
         return Transcript(
             source_duration_seconds=source_metadata.original_duration_seconds,
             language=config.language,
